@@ -1,0 +1,37 @@
+:root {
+  --primary-color: #2f2f2f;
+  --accent-color: #778893;
+  --accent-hover-color: #96acbb;
+  --accent-active-color: #a7bfcf;
+  --bg-color: #f9f9f9;
+}
+
+::selection {
+  color: var(--bg-color);
+  background: var(--accent-color);
+}
+
+::-moz-selection {
+  color: var(--bg-color);
+  background: var(--accent-color);
+}
+
+body {
+  background: var(--bg-color);
+  -webkit-text-size-adjust: 100%;
+}
+
+.layout {
+  min-height: 100vh;
+}
+
+.footer {
+  height: 60px;
+  padding: 18px 40px;
+  bottom: 0;
+  position: relative;
+}
+
+.content {
+  padding: 30px;
+}

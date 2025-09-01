@@ -1,0 +1,44 @@
+#password-input {
+  font-weight: 500;
+  letter-spacing: 0.02rem;
+  width: 160px;
+  height: 40px;
+}
+
+#copy-button {
+  svg {
+    transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    color: var(--primary-color) !important;
+    opacity: 0.45;
+  }
+
+  &:hover {
+    svg {
+      opacity: 0.55;
+    }
+  }
+}
+
+@media (min-width: 400px) {
+  #password-input {
+    width: 200px;
+  }
+}
+
+@media (min-width: 474px) {
+  #password-input {
+    width: 250px;
+  }
+}
+
+@media (min-width: 600px) {
+  #password-input {
+    width: 300px;
+  }
+}
+
+@media (min-width: 768px) {
+  #password-input {
+    width: 400px;
+  }
+}
