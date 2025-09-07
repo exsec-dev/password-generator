@@ -1,14 +1,21 @@
 import React, { useState } from "react";
-import { Space, Input, Form, Button, message } from "antd";
-import { CopyOutlined } from "@ant-design/icons";
+import { Space, Input, Form, Button, Tooltip, message, theme } from "antd";
+import { CopyOutlined, InfoCircleOutlined } from "@ant-design/icons";
 import { Params } from "layout";
-import { initialValues, generatePassword, type PasswordParams } from "./utils";
+import { initialValues, generatePassword } from "./utils";
+import type { PasswordParams, PasswordState } from "./utils";
 import "./index.scss";
 
+const { useToken } = theme;
+
 export const PasswordForm = () => {
+  const {
+    token: { colorError },
+  } = useToken();
   const [messageApi, contextHolder] = message.useMessage();
   const [form] = Form.useForm<PasswordParams>();
-  const [password, setPassword] = useState<string>(
+
+  const [password, setPassword] = useState<PasswordState>(
     generatePassword(initialValues),
   );
 
@@ -23,10 +30,10 @@ export const PasswordForm = () => {
   const copyToClipboard = () => {
     if (navigator.clipboard && window.isSecureContext) {
       handleCopy(true);
-      return navigator.clipboard.writeText(password);
+      return navigator.clipboard.writeText(password.value);
     } else {
       let textArea = document.createElement("textarea");
-      textArea.value = password;
+      textArea.value = password.value;
       textArea.style.position = "fixed";
       textArea.style.opacity = "0";
       document.body.appendChild(textArea);
@@ -50,14 +57,29 @@ export const PasswordForm = () => {
 
   return (
     <Space direction="vertical" align="center" size={32}>
-      <Space>
+      <Space align="start">
         <Space.Compact>
           <Input
             id="password-input"
             name="password"
             size="large"
+            status={!password.isStrong ? "error" : undefined}
             readOnly
-            value={password}
+            value={password.value}
+            suffix={
+              !password.isStrong && (
+                <Tooltip
+                  title={
+                    password.value.length
+                      ? "Weak password. Increase the length or add more character classes."
+                      : "Select at least one character type to generate a password."
+                  }
+                >
+                  <InfoCircleOutlined style={{ color: colorError }} />
+                </Tooltip>
+              )
+            }
+            style={{ height: 40 }}
           />
           <Button
             id="copy-button"
@@ -71,7 +93,7 @@ export const PasswordForm = () => {
           type="primary"
           size="large"
           iconPosition="end"
-          disabled={!password}
+          disabled={!password.value}
           onClick={() => handleChange(form.getFieldsValue())}
         >
           Generate

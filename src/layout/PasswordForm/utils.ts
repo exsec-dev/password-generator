@@ -6,6 +6,11 @@ export type PasswordParams = {
   symbols: boolean;
 };
 
+export type PasswordState = {
+  value: string;
+  isStrong: boolean;
+};
+
 export const initialValues: PasswordParams = {
   length: 12,
   uppercase: true,
@@ -33,7 +38,7 @@ const secureIndex = (maxExclusive: number, cryptoObj: Crypto): number => {
   return x % maxExclusive;
 };
 
-export const generatePassword = (params: PasswordParams): string => {
+export const generatePassword = (params: PasswordParams): PasswordState => {
   const { lowercase, uppercase, numbers, symbols, length } = params;
 
   const activeSets: string[] = [];
@@ -42,7 +47,7 @@ export const generatePassword = (params: PasswordParams): string => {
   if (numbers) activeSets.push(SETS.numbers);
   if (symbols) activeSets.push(SETS.symbols);
 
-  if (!activeSets.length) return "";
+  if (!activeSets.length) return { value: "", isStrong: false };
 
   const cryptoObj = globalThis.crypto ?? (globalThis as any).msCrypto;
   const pick = (set: string): string =>
@@ -58,5 +63,9 @@ export const generatePassword = (params: PasswordParams): string => {
     const j = secureIndex(i + 1, cryptoObj);
     [chars[i], chars[j]] = [chars[j], chars[i]];
   }
-  return chars.join("");
+
+  return {
+    value: chars.join(""),
+    isStrong: length >= 18 || (length >= 12 && activeSets.length >= 3),
+  };
 };

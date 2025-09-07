@@ -27,7 +27,9 @@ export const InputWithSlider = ({
           min={MIN_LENGTH}
           max={MAX_LENGTH}
           value={value}
-          onChange={onChange}
+          onChange={(value) =>
+            value && value >= 8 ? onChange?.(value) : undefined
+          }
           style={{ width: 72 }}
         />
       </Col>
